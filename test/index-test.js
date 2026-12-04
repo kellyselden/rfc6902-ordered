@@ -45,24 +45,24 @@ describe(applyPatch, function() {
   });
 
   function test({
-    myPackageJson,
+    json,
     patch,
-    fromPackageJson,
-    toPackageJson,
+    fromJson,
+    toJson,
     expected,
   }) {
     let patchClone = clone(patch);
 
-    applyPatch(myPackageJson, patch, fromPackageJson, toPackageJson);
+    applyPatch(json, patch, fromJson, toJson);
 
-    expect(JSON.stringify(myPackageJson)).to.equal(JSON.stringify(expected));
+    expect(JSON.stringify(json)).to.equal(JSON.stringify(expected));
 
     expect(patch, 'it does not mutate your patch').to.deep.equal(patchClone);
   }
 
   it('works in the beginning', function() {
     test({
-      myPackageJson: {
+      json: {
         test6: 1,
         test1: 1,
         test2: 1,
@@ -70,13 +70,13 @@ describe(applyPatch, function() {
       patch: [
         { op: 'add', path: '/test4', value: 1 },
       ],
-      fromPackageJson: {
+      fromJson: {
         test3: 1,
         test5: 1,
         test1: 1,
         test2: 1,
       },
-      toPackageJson: {
+      toJson: {
         test3: 1,
         test4: 1,
         test5: 1,
@@ -94,7 +94,7 @@ describe(applyPatch, function() {
 
   it('works in the middle', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test6: 1,
         test2: 1,
@@ -102,13 +102,13 @@ describe(applyPatch, function() {
       patch: [
         { op: 'add', path: '/test4', value: 1 },
       ],
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test3: 1,
         test5: 1,
         test2: 1,
       },
-      toPackageJson: {
+      toJson: {
         test1: 1,
         test3: 1,
         test4: 1,
@@ -126,7 +126,7 @@ describe(applyPatch, function() {
 
   it('works at the end', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
         test6: 1,
@@ -134,13 +134,13 @@ describe(applyPatch, function() {
       patch: [
         { op: 'add', path: '/test4', value: 1 },
       ],
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test2: 1,
         test3: 1,
         test5: 1,
       },
-      toPackageJson: {
+      toJson: {
         test1: 1,
         test2: 1,
         test3: 1,
@@ -158,7 +158,7 @@ describe(applyPatch, function() {
 
   it('handles multiple patch', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test6: 1,
         test2: 1,
@@ -169,7 +169,7 @@ describe(applyPatch, function() {
         { op: 'add', path: '/test4', value: 1 },
         { op: 'add', path: '/test8', value: 1 },
       ],
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test3: 1,
         test5: 1,
@@ -178,7 +178,7 @@ describe(applyPatch, function() {
         test9: 1,
         test0: 1,
       },
-      toPackageJson: {
+      toJson: {
         test1: 1,
         test3: 1,
         test4: 1,
@@ -203,7 +203,7 @@ describe(applyPatch, function() {
 
   it('handles nested objects', function() {
     test({
-      myPackageJson: {
+      json: {
         test: {
           test1: 1,
           test6: 1,
@@ -213,7 +213,7 @@ describe(applyPatch, function() {
       patch: [
         { op: 'add', path: '/test/test4', value: 1 },
       ],
-      fromPackageJson: {
+      fromJson: {
         test: {
           test1: 1,
           test3: 1,
@@ -221,7 +221,7 @@ describe(applyPatch, function() {
           test2: 1,
         },
       },
-      toPackageJson: {
+      toJson: {
         test: {
           test1: 1,
           test3: 1,
@@ -243,16 +243,16 @@ describe(applyPatch, function() {
 
   it('you don\'t have the parent object of an add', function() {
     test({
-      myPackageJson: {
+      json: {
       },
       patch: [
         { op: 'add', path: '/test/test', value: 1 },
       ],
-      fromPackageJson: {
+      fromJson: {
         test: {
         },
       },
-      toPackageJson: {
+      toJson: {
         test: {
           test: 1,
         },
@@ -264,7 +264,7 @@ describe(applyPatch, function() {
 
   it('replaces our property with an add', function() {
     test({
-      myPackageJson: {
+      json: {
         test: {
           foo: 1,
         },
@@ -272,9 +272,9 @@ describe(applyPatch, function() {
       patch: [
         { op: 'add', path: '/test', value: { bar: 2 } },
       ],
-      fromPackageJson: {
+      fromJson: {
       },
-      toPackageJson: {
+      toJson: {
         test: {
           bar: 2,
         },
@@ -289,7 +289,7 @@ describe(applyPatch, function() {
 
   it('performs upstream options as well', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: [1],
       },
@@ -297,12 +297,12 @@ describe(applyPatch, function() {
         { op: 'add', path: '/test2/-', value: 2 },
         { op: 'remove', path: '/test1' },
       ],
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test2: [1],
         ignored: 1,
       },
-      toPackageJson: {
+      toJson: {
         test2: [1, 2],
         ignored: 1,
       },
@@ -314,17 +314,17 @@ describe(applyPatch, function() {
 
   it('reorders keys that were moved, not added', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
       patch: [
       ],
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test2: 1,
       },
-      toPackageJson: {
+      toJson: {
         test2: 1,
         test1: 1,
       },

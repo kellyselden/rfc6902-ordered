@@ -22,10 +22,10 @@ function finder(indexInTo, toKeys, myKeys) {
   };
 }
 
-function matchMovedKeys(myPackageJson, fromPackageJson, toPackageJson) {
-  let myKeys = Object.keys(myPackageJson);
-  let fromKeys = Object.keys(fromPackageJson);
-  let toKeys = Object.keys(toPackageJson);
+function matchMovedKeys(json, fromJson, toJson) {
+  let myKeys = Object.keys(json);
+  let fromKeys = Object.keys(fromJson);
+  let toKeys = Object.keys(toJson);
 
   for (let i = 0; i < toKeys.length; i++) {
     let key = toKeys[i];
@@ -40,9 +40,9 @@ function matchMovedKeys(myPackageJson, fromPackageJson, toPackageJson) {
       continue;
     }
 
-    let myKey = myPackageJson[key];
-    let fromKey = fromPackageJson[key];
-    let toKey = toPackageJson[key];
+    let myKey = json[key];
+    let fromKey = fromJson[key];
+    let toKey = toJson[key];
 
     if (![myKey, fromKey, toKey].filter(key => typeof key !== 'object').length) {
       matchMovedKeys(myKey, fromKey, toKey);
@@ -71,11 +71,11 @@ function matchMovedKeys(myPackageJson, fromPackageJson, toPackageJson) {
       continue;
     }
 
-    let value = myPackageJson[key];
+    let value = json[key];
 
-    delete myPackageJson[key];
+    delete json[key];
 
-    let _myKeys = Object.keys(myPackageJson);
+    let _myKeys = Object.keys(json);
 
     let find = finder(indexInTo, toKeys, _myKeys);
 
@@ -99,7 +99,7 @@ function matchMovedKeys(myPackageJson, fromPackageJson, toPackageJson) {
       }
     }
 
-    addToObjectAtIndex(myPackageJson, key, value, newIndex);
+    addToObjectAtIndex(json, key, value, newIndex);
   }
 }
 
