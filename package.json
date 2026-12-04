@@ -1,6 +1,6 @@
 {
   "name": "rfc6902-ordered",
-  "version": "11.0.1",
+  "version": "11.1.0",
   "description": "https://github.com/chbrown/rfc6902 plus object key ordering",
   "keywords": [
     "json",
