@@ -9,9 +9,15 @@ const {
 } = rfc6902;
 
 function get(obj, parts) {
-  return parts.reduce((total, next) => {
-    return total[next];
-  }, obj);
+  for (let next of parts) {
+    if (!Object.prototype.hasOwnProperty.call(obj, next)) {
+      return undefined;
+    }
+
+    obj = obj[next];
+  }
+
+  return obj;
 }
 
 function applyPatch(json, patch, fromJson, toJson) {
