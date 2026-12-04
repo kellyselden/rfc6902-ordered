@@ -15,11 +15,9 @@ function get(obj, parts) {
 }
 
 function applyPatch(json, patch, fromJson, toJson) {
-  if (fromJson === undefined || toJson === undefined) {
-    return _applyPatch.call(this, json, patch);
-  }
+  let shouldOrderKeys = arguments.length > 3;
 
-  if (arguments.length > 2) {
+  if (shouldOrderKeys) {
     patch = patch.slice();
 
     for (let patchIndex = 0; patchIndex < patch.length; patchIndex++) {
@@ -86,7 +84,9 @@ function applyPatch(json, patch, fromJson, toJson) {
 
   let returnValue = _applyPatch.call(this, json, patch);
 
-  matchMovedKeys(json, fromJson, toJson);
+  if (shouldOrderKeys) {
+    matchMovedKeys(json, fromJson, toJson);
+  }
 
   return returnValue;
 }
