@@ -22,11 +22,13 @@ describe(applyPatch, function() {
   }) {
     let patchClone = clone(patch);
 
-    applyPatch(json, patch, fromJson, toJson);
+    let result = applyPatch(...[json, patch, fromJson, toJson].filter(Boolean));
 
     expect(JSON.stringify(json)).to.equal(JSON.stringify(expected));
 
     expect(patch, 'it does not mutate your patch').to.deep.equal(patchClone);
+
+    return result;
   }
 
   it('works in the beginning', function() {
@@ -309,33 +311,70 @@ describe(applyPatch, function() {
   });
 
   it('applies patches without ordering arguments', function() {
-    let obj = { a: 1 };
-    let patch = [{ op: 'add', path: '/b', value: 2 }];
+    let result = test({
+      json: {
+        a: 1,
+      },
+      patch: [
+        { op: 'add', path: '/b', value: 2 },
+      ],
+      expected: {
+        a: 1,
+        b: 2,
+      },
+    });
 
-    expect(applyPatch(obj, patch)).to.deep.equal([null]);
-    expect(obj).to.deep.equal({ a: 1, b: 2 });
-    expect(patch).to.deep.equal([{ op: 'add', path: '/b', value: 2 }]);
+    expect(result).to.deep.equal([null]);
   });
 
   it('applies patches when only the source ordering argument is provided', function() {
-    let obj = { a: 1 };
+    let result = test({
+      json: {
+        a: 1,
+      },
+      patch: [
+        { op: 'add', path: '/b', value: 2 },
+      ],
+      fromJson: {
+        a: 1,
+      },
+      expected: {
+        a: 1,
+        b: 2,
+      },
+    });
 
-    expect(applyPatch(obj, [{ op: 'add', path: '/b', value: 2 }], { a: 1 })).to.deep.equal([null]);
-    expect(obj).to.deep.equal({ a: 1, b: 2 });
+    expect(result).to.deep.equal([null]);
   });
 
   it('returns patch errors without ordering arguments', function() {
-    let obj = { a: 1 };
-    let result = applyPatch(obj, [{ op: 'remove', path: '/missing' }]);
+    let result = test({
+      json: {
+        a: 1,
+      },
+      patch: [
+        { op: 'remove', path: '/missing' },
+      ],
+      expected: {
+        a: 1,
+      },
+    });
 
     expect(result[0]).to.be.instanceOf(Error);
-    expect(obj).to.deep.equal({ a: 1 });
   });
 
   it('handles an empty patch without ordering arguments', function() {
-    let obj = { a: 1 };
+    let result = test({
+      json: {
+        a: 1,
+      },
+      patch: [
+      ],
+      expected: {
+        a: 1,
+      },
+    });
 
-    expect(applyPatch(obj, [])).to.deep.equal([]);
-    expect(obj).to.deep.equal({ a: 1 });
+    expect(result).to.deep.equal([]);
   });
 });
