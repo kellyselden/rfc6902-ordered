@@ -377,4 +377,40 @@ describe(applyPatch, function() {
 
     expect(result).to.deep.equal([]);
   });
+
+  it('does not pollute Object.prototype', function() {
+    try {
+      test({
+        json: {},
+        patch: [
+          { op: 'add', path: '/__proto__/polluted', value: true },
+        ],
+        fromJson: {},
+        toJson: JSON.parse('{"__proto__":{"polluted":true}}'),
+        expected: {},
+      });
+
+      expect({}.polluted).to.be.undefined;
+    } finally {
+      delete Object.prototype.polluted;
+    }
+  });
+
+  it('handles __proto__ as an ordinary property', function() {
+    let json = {};
+
+    test({
+      json,
+      patch: [
+        { op: 'add', path: '/__proto__', value: { safe: true } },
+      ],
+      fromJson: {},
+      toJson: JSON.parse('{"__proto__":{"safe":true}}'),
+      expected: JSON.parse('{"__proto__":{"safe":true}}'),
+    });
+
+    expect(json).to.have.own.property('__proto__');
+    expect(json.__proto__.safe).to.equal(true);
+    expect({}.safe).to.be.undefined;
+  });
 });
