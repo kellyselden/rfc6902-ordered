@@ -17,8 +17,8 @@ function addToObjectAtIndex(obj, key, value, index) {
     result[key] = value;
   }
 
-  // mutate the original object because it we like that
-  // it is already linked somewhere in the package.json tree
+  // mutate the original object because it is already linked
+  // somewhere in the JSON tree
   for (let key in obj) {
     delete obj[key];
   }
