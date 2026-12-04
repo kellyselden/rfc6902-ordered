@@ -14,9 +14,9 @@ function get(obj, parts) {
   }, obj);
 }
 
-function applyPatch(myPackageJson, patch, fromPackageJson, toPackageJson) {
-  if (fromPackageJson === undefined || toPackageJson === undefined) {
-    return _applyPatch.call(this, myPackageJson, patch);
+function applyPatch(json, patch, fromJson, toJson) {
+  if (fromJson === undefined || toJson === undefined) {
+    return _applyPatch.call(this, json, patch);
   }
 
   if (arguments.length > 2) {
@@ -30,8 +30,8 @@ function applyPatch(myPackageJson, patch, fromPackageJson, toPackageJson) {
 
       let parts = op.path.substr(1).split('/');
       let addKey = parts.pop();
-      let toObj = get(toPackageJson, parts);
-      let myObj = get(myPackageJson, parts);
+      let toObj = get(toJson, parts);
+      let myObj = get(json, parts);
 
       if (!myObj || Array.isArray(myObj)) {
         continue;
@@ -74,9 +74,9 @@ function applyPatch(myPackageJson, patch, fromPackageJson, toPackageJson) {
 
       if (parts.length) {
         let key = parts.pop();
-        get(myPackageJson, parts)[key] = myObj;
+        get(json, parts)[key] = myObj;
       } else {
-        myPackageJson = myObj;
+        json = myObj;
       }
 
       patch.splice(patchIndex, 1);
@@ -84,9 +84,9 @@ function applyPatch(myPackageJson, patch, fromPackageJson, toPackageJson) {
     }
   }
 
-  let returnValue = _applyPatch.call(this, myPackageJson, patch);
+  let returnValue = _applyPatch.call(this, json, patch);
 
-  matchMovedKeys(myPackageJson, fromPackageJson, toPackageJson);
+  matchMovedKeys(json, fromJson, toJson);
 
   return returnValue;
 }

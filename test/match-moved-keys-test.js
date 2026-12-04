@@ -5,28 +5,28 @@ const { expect } = require('./helpers/chai');
 const matchMovedKeys = require('../src/match-moved-keys');
 
 function test({
-  myPackageJson,
-  fromPackageJson,
-  toPackageJson,
+  json,
+  fromJson,
+  toJson,
   expected,
 }) {
-  matchMovedKeys(myPackageJson, fromPackageJson, toPackageJson);
+  matchMovedKeys(json, fromJson, toJson);
 
-  expect(JSON.stringify(myPackageJson)).to.equal(JSON.stringify(expected));
+  expect(JSON.stringify(json)).to.equal(JSON.stringify(expected));
 }
 
 describe(matchMovedKeys, function() {
   it('reorders', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test2: 1,
       },
-      toPackageJson: {
+      toJson: {
         test2: 1,
         test1: 1,
       },
@@ -39,19 +39,19 @@ describe(matchMovedKeys, function() {
 
   it('reorders nested', function() {
     test({
-      myPackageJson: {
+      json: {
         test: {
           test1: 1,
           test2: 1,
         },
       },
-      fromPackageJson: {
+      fromJson: {
         test: {
           test1: 1,
           test2: 1,
         },
       },
-      toPackageJson: {
+      toJson: {
         test: {
           test2: 1,
           test1: 1,
@@ -68,16 +68,16 @@ describe(matchMovedKeys, function() {
 
   it('reorders with missing key in top of "my"', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test3: 1,
         test1: 1,
         test2: 1,
       },
-      toPackageJson: {
+      toJson: {
         test3: 1,
         test2: 1,
         test1: 1,
@@ -91,16 +91,16 @@ describe(matchMovedKeys, function() {
 
   it('reorders with missing key in middle of "my"', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test3: 1,
         test2: 1,
       },
-      toPackageJson: {
+      toJson: {
         test2: 1,
         test3: 1,
         test1: 1,
@@ -114,16 +114,16 @@ describe(matchMovedKeys, function() {
 
   it('reorders with missing key in bottom of "my"', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test2: 1,
         test3: 1,
       },
-      toPackageJson: {
+      toJson: {
         test2: 1,
         test1: 1,
         test3: 1,
@@ -137,15 +137,15 @@ describe(matchMovedKeys, function() {
 
   it('doesn\'t break if key missing from "from"', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test2: 1,
       },
-      toPackageJson: {
+      toJson: {
         test2: 1,
         test1: 1,
         test3: 1,
@@ -159,16 +159,16 @@ describe(matchMovedKeys, function() {
 
   it('doesn\'t break if key missing from "to"', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test2: 1,
         test3: 1,
       },
-      toPackageJson: {
+      toJson: {
         test2: 1,
         test1: 1,
       },
@@ -181,15 +181,15 @@ describe(matchMovedKeys, function() {
 
   it('uses value from "my"', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test1: 2,
         test2: 2,
       },
-      toPackageJson: {
+      toJson: {
         test2: 2,
         test1: 2,
       },
@@ -202,7 +202,7 @@ describe(matchMovedKeys, function() {
 
   it('preserves complicated ordering', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test6: 1,
         test4: 1,
@@ -211,7 +211,7 @@ describe(matchMovedKeys, function() {
         test8: 1,
         test0: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test1: 1,
         test3: 1,
         test5: 1,
@@ -220,7 +220,7 @@ describe(matchMovedKeys, function() {
         test9: 1,
         test0: 1,
       },
-      toPackageJson: {
+      toJson: {
         test1: 1,
         test3: 1,
         test4: 1,
@@ -245,17 +245,17 @@ describe(matchMovedKeys, function() {
 
   it('inserted but matching - 1', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
         test3: 1,
         test4: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test3: 1,
         test4: 1,
       },
-      toPackageJson: {
+      toJson: {
         test1: 1,
         test3: 1,
         test4: 1,
@@ -271,19 +271,19 @@ describe(matchMovedKeys, function() {
 
   it('inserted but matching - 2', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
         test3: 1,
         test4: 1,
         test5: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test2: 1,
         test4: 1,
         test5: 1,
       },
-      toPackageJson: {
+      toJson: {
         test1: 1,
         test2: 1,
         test4: 1,
@@ -301,15 +301,15 @@ describe(matchMovedKeys, function() {
 
   it('inserted but matching - 3', function() {
     test({
-      myPackageJson: {
+      json: {
         test1: 1,
         test2: 1,
         test3: 1,
       },
-      fromPackageJson: {
+      fromJson: {
         test3: 1,
       },
-      toPackageJson: {
+      toJson: {
         test1: 1,
         test3: 1,
       },
