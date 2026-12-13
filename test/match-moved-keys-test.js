@@ -1,8 +1,6 @@
-'use strict';
-
-const { describe } = require('./helpers/mocha');
-const { expect } = require('./helpers/chai');
-const matchMovedKeys = require('../src/match-moved-keys');
+import { expect } from './helpers/chai.js';
+import { describe } from './helpers/mocha.js';
+import matchMovedKeys from '../src/match-moved-keys.js';
 
 function test({
   json,
