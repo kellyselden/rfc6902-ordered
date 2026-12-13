@@ -1,7 +1,7 @@
-'use strict';
+import _debug from 'debug';
+import addToObjectAtIndex from './add-to-object-at-index.js';
 
-const debug = require('debug')('rfc6902-ordered');
-const addToObjectAtIndex = require('./add-to-object-at-index');
+const debug = _debug('rfc6902-ordered');
 
 function finder(indexInTo, toKeys, myKeys) {
   return function find(direction) {
@@ -103,4 +103,4 @@ function matchMovedKeys(json, fromJson, toJson) {
   }
 }
 
-module.exports = matchMovedKeys;
+export default matchMovedKeys;

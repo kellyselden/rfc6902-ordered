@@ -1,8 +1,6 @@
-'use strict';
-
-const rfc6902 = require('rfc6902');
-const addToObjectAtIndex = require('./add-to-object-at-index');
-const matchMovedKeys = require('./match-moved-keys');
+import * as rfc6902 from 'rfc6902';
+import addToObjectAtIndex from './add-to-object-at-index.js';
+import matchMovedKeys from './match-moved-keys.js';
 
 const {
   applyPatch: _applyPatch,
@@ -97,5 +95,5 @@ function applyPatch(json, patch, fromJson, toJson) {
   return returnValue;
 }
 
-module.exports = rfc6902;
-module.exports.applyPatch = applyPatch;
+export * from 'rfc6902';
+export { applyPatch };

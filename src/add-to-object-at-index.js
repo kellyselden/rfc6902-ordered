@@ -1,5 +1,3 @@
-'use strict';
-
 function define(obj, key, value) {
   Object.defineProperty(obj, key, {
     value,
@@ -37,4 +35,4 @@ function addToObjectAtIndex(obj, key, value, index) {
   }
 }
 
-module.exports = addToObjectAtIndex;
+export default addToObjectAtIndex;

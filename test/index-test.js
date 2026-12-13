@@ -1,8 +1,7 @@
-'use strict';
-
-const { describe } = require('./helpers/mocha');
-const { expect } = require('./helpers/chai');
-const rfc6902 = require('../src');
+import { describe } from './helpers/mocha.js';
+import { expect } from './helpers/chai.js';
+import * as rfc6902 from '../src/index.js';
+import upstreamRfc6902 from 'rfc6902';
 
 const {
   applyPatch,
@@ -307,7 +306,13 @@ describe(applyPatch, function() {
   });
 
   it('re-exports rfc6902', function() {
-    expect(rfc6902).to.equal(require('rfc6902'));
+    for (let key of Object.keys(upstreamRfc6902)) {
+      if (key === 'applyPatch') {
+        continue;
+      }
+
+      expect(rfc6902[key]).to.equal(upstreamRfc6902[key]);
+    }
   });
 
   it('applies patches without ordering arguments', function() {
