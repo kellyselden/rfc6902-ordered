@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "debug": "^4.0.0",
-    "rfc6902": "^5.0.0"
+    "rfc6902": "^6.0.0"
   },
   "devDependencies": {
     "@kellyselden/eslint-config": "^3.0.0",
